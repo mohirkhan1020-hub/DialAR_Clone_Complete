@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="24dp"
+    android:background="@color/bg_dark">
+
+    <TextView android:id="@+id/tv_call_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="36dp" android:text="Calling..." android:textSize="16sp" android:textColor="@color/text_secondary" />
+    <TextView android:id="@+id/tv_call_number" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="+8801XXXXXXXXX" android:textSize="28sp" android:textStyle="bold" android:textColor="@color/text_primary" />
+    <TextView android:id="@+id/tv_call_timer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="00:00" android:textSize="20sp" android:textColor="@color/online_green" />
+
+    <LinearLayout android:id="@+id/layout_dtmf" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="24dp" android:visibility="gone">
+        <EditText android:id="@+id/et_dtmf_input" android:layout_width="220dp" android:layout_height="wrap_content" android:hint="Send DTMF (0-9, *, #)" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:gravity="center" android:inputType="phone" />
+        <Button android:id="@+id/btn_send_dtmf" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:text="Send Tone" />
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginBottom="32dp">
+        <Button android:id="@+id/btn_mute" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4dp" android:text="Mute" />
+        <Button android:id="@+id/btn_speaker" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4dp" android:text="Speaker" />
+        <Button android:id="@+id/btn_hold" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4dp" android:text="Hold" />
+        <Button android:id="@+id/btn_dtmf" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="4dp" android:text="Keypad" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center" android:layout_marginBottom="24dp">
+        <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/fab_answer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="32dp" android:src="@android:drawable/sym_action_call" app:tint="@android:color/white" app:backgroundTint="@color/call_green" android:visibility="gone" android:contentDescription="Answer" />
+        <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/fab_end_call" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@android:drawable/ic_menu_close_clear_cancel" app:tint="@android:color/white" app:backgroundTint="@color/call_red" android:contentDescription="End Call" />
+    </LinearLayout>
+</LinearLayout>
