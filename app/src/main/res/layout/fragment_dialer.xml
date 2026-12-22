@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/bg_dark">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:paddingBottom="8dp">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Dial AR" android:textSize="22sp" android:textStyle="bold" android:textColor="@color/text_primary" />
+        <TextView android:id="@+id/tv_sip_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="● Offline" android:textSize="13sp" android:textColor="@color/offline_gray" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:background="@color/surface_elevated" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:background="@color/surface_dark" android:padding="12dp" android:gravity="center_vertical" android:layout_marginBottom="12dp">
+        <TextView android:id="@+id/tv_balance" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Balance: 0.00 BDT | 0 min" android:textSize="14sp" android:textColor="@color/text_primary" />
+        <Button android:id="@+id/btn_refresh_balance" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Refresh" android:textColor="@color/accent_blue" />
+    </LinearLayout>
+
+    <com.google.android.material.chip.ChipGroup android:id="@+id/chip_group_mode" android:layout_width="match_parent" android:layout_height="wrap_content" app:singleSelection="true" app:selectionRequired="true" android:gravity="center" android:layout_marginBottom="12dp">
+        <com.google.android.material.chip.Chip android:id="@+id/chip_sim1" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SIM 1" />
+        <com.google.android.material.chip.Chip android:id="@+id/chip_sim2" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SIM 2" />
+        <com.google.android.material.chip.Chip android:id="@+id/chip_sip" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SIP / Internet" android:checked="true" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+        <TextView android:id="@+id/tv_formatted_preview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="13sp" android:textColor="@color/accent_blue" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <EditText android:id="@+id/et_phone_number" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@android:color/transparent" android:gravity="center" android:hint="01XXXXXXXXX" android:textColorHint="@color/text_secondary" android:textColor="@color/text_primary" android:textSize="28sp" android:inputType="phone" android:focusable="false" />
+            <ImageButton android:id="@+id/btn_backspace" android:layout_width="48dp" android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless" android:src="@android:drawable/ic_input_delete" app:tint="@color/text_secondary" android:contentDescription="Delete" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <GridLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:columnCount="3" android:rowCount="4">
+        <Button android:id="@+id/btn_1" style="@style/DialPadButton" android:text="1" />
+        <Button android:id="@+id/btn_2" style="@style/DialPadButton" android:text="2" />
+        <Button android:id="@+id/btn_3" style="@style/DialPadButton" android:text="3" />
+        <Button android:id="@+id/btn_4" style="@style/DialPadButton" android:text="4" />
+        <Button android:id="@+id/btn_5" style="@style/DialPadButton" android:text="5" />
+        <Button android:id="@+id/btn_6" style="@style/DialPadButton" android:text="6" />
+        <Button android:id="@+id/btn_7" style="@style/DialPadButton" android:text="7" />
+        <Button android:id="@+id/btn_8" style="@style/DialPadButton" android:text="8" />
+        <Button android:id="@+id/btn_9" style="@style/DialPadButton" android:text="9" />
+        <Button android:id="@+id/btn_star" style="@style/DialPadButton" android:text="*" />
+        <Button android:id="@+id/btn_0" style="@style/DialPadButton" android:text="0" />
+        <Button android:id="@+id/btn_hash" style="@style/DialPadButton" android:text="#" />
+    </GridLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/fab_call" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:layout_marginTop="12dp" android:src="@android:drawable/sym_action_call" app:tint="@android:color/white" app:backgroundTint="@color/call_green" android:contentDescription="Call" />
+</LinearLayout>
