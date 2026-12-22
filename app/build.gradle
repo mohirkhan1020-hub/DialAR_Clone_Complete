@@ -50,5 +50,5 @@ dependencies {
 
     implementation 'androidx.security:security-crypto:1.1.0-alpha06'
 
-    implementation 'org.linphone:linphone-sdk-android:5.3.0'
+    implementation 'org.linphone:linphone-sdk-android:5.3+'
 }
